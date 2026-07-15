@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio Muhamad Dede Atang</title>
+    <meta
+      name="description"
+      content="Portofolio Muhamad Dede Atang — Web Dev, Business Logic, Vibe Coding Prompt Engineering."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              navy: { DEFAULT: "#0b0f19", 800: "#0f1524", 700: "#131c2e" },
+              glow: { purple: "#8b5cf6", cyan: "#22d3ee" },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body
+    class="font-body bg-slate-50 text-slate-800 dark:bg-navy dark:text-slate-200 antialiased transition-colors duration-500 selection:bg-glow-purple/40"
+  >
+    <!-- Ambient glow background -->
+    <div class="glow-field" aria-hidden="true">
+      <span class="orb orb-purple"></span>
+      <span class="orb orb-cyan"></span>
+      <span class="orb orb-purple-2"></span>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <header
+      id="navbar"
+      class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl transition-all duration-500"
+    >
+      <nav
+        class="nav-pill flex items-center justify-between gap-2 rounded-full px-4 sm:px-6 py-3"
+      >
+        <a
+          href="#home"
+          class="font-display font-extrabold text-lg tracking-tight text-slate-800 dark:text-white shrink-0"
+        >
+          M<span class="text-glow-cyan">D</span
+          ><span class="text-glow-purple">A</span
+          ><span class="hidden sm:inline"></span>
+        </a>
+
+        <ul class="hidden md:flex items-center gap-1 text-sm font-medium">
+          <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+          <li>
+            <a href="#about" class="nav-link" data-section="about">About</a>
+          </li>
+          <li>
+            <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          </li>
+          <li>
+            <a href="#experience" class="nav-link" data-section="experience"
+              >Experience</a
+            >
+          </li>
+          <li>
+            <a href="#projects" class="nav-link" data-section="projects"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-section="contact"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            aria-label="Ganti tema"
+            class="w-9 h-9 grid place-items-center rounded-full bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300/70 dark:hover:bg-white/20 transition"
+          >
+            <svg
+              id="icon-sun"
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-[18px] h-[18px] hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <svg
+              id="icon-moon"
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-[18px] h-[18px]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button
+            id="menu-toggle"
+            aria-label="Buka menu"
+            class="md:hidden w-9 h-9 grid place-items-center rounded-full bg-slate-200/70 dark:bg-white/10"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden mt-2 nav-pill rounded-3xl px-6 py-4 flex flex-col gap-3 text-sm font-medium"
+      >
+        <a href="#home" class="nav-link-mobile">Home</a>
+        <a href="#about" class="nav-link-mobile">About</a>
+        <a href="#skills" class="nav-link-mobile">Skills</a>
+        <a href="#experience" class="nav-link-mobile">Experience</a>
+        <a href="#projects" class="nav-link-mobile">Projects</a>
+        <a href="#contact" class="nav-link-mobile">Contact</a>
+      </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center pt-32 pb-20 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto"
+    >
+      <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center w-full">
+        <div>
+          <span class="eyebrow-badge">Digital Creative Developer</span>
+
+          <h1
+            class="mt-6 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-slate-900 dark:text-white"
+          >
+            Halo, saya<br />
+            <span class="gradient-text">Muhamad Dede Atang</span>
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl"
+          >
+            Web Dev &nbsp;|&nbsp; Business Logic &nbsp;|&nbsp; Vibe Coding
+            Prompt Engineering
+          </p>
+
+          <!-- Terminal signature element -->
+          <div class="mt-6 terminal-card max-w-md">
+            <div class="flex items-center gap-1.5 px-4 pt-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
+            </div>
+            <div
+              class="px-4 pb-4 pt-2 font-mono text-[13px] leading-relaxed text-glow-cyan"
+            >
+              <span class="text-slate-500 dark:text-slate-500">$</span>
+              <span id="typed-line"></span><span class="typed-cursor">|</span>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" class="btn-primary">
+              View Projects
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn-outline">Contact Me</a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="chip">&lt;/&gt; Web Dev</span>
+            <span class="chip">⚙ Business Logic</span>
+            <span class="chip">✦ Vibe Coding</span>
+          </div>
+        </div>
+
+        <div class="relative flex justify-center lg:justify-end">
+          <div class="relative w-64 sm:w-80 lg:w-[22rem]">
+            <div
+              class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-glow-purple/40 via-transparent to-glow-cyan/40 blur-2xl"
+            ></div>
+            <img
+              src="assets/img/profile-main.jpg"
+              alt="Foto Muhamad Dede Atang"
+              class="relative rounded-[2rem] w-full object-cover aspect-[4/5] ring-1 ring-white/10 shadow-2xl shadow-glow-purple/20"
+            />
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll ke bawah">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 5v14M19 12l-7 7-7-7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section-wrap">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+        <div>
+          <h2 class="section-title">Tentang Saya</h2>
+          <div class="section-accent"></div>
+        </div>
+
+        <div class="mt-12 grid lg:grid-cols-[0.85fr_1.15fr] gap-12 items-start">
+          <div class="relative mx-auto lg:mx-0 w-56 sm:w-64">
+            <div class="frame-ring"></div>
+            <img
+              src="assets/img/profile-alt.jpg"
+              alt="Foto Muhamad Dede Atang"
+              class="relative rounded-2xl w-full object-cover aspect-[4/5] ring-1 ring-glow-cyan/40"
+            />
+          </div>
+
+          <div>
+            <blockquote
+              class="quote-card font-mono text-sm sm:text-[15px] leading-relaxed"
+            >
+              <span class="text-glow-cyan">// filosofi</span><br />
+              "Saya percaya teknologi paling bernilai ketika ia memecahkan
+              masalah nyata di lapangan, bukan sekadar terlihat canggih di atas
+              kertas."
+            </blockquote>
+
+            <p class="mt-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+              Saya adalah seorang
+              <span class="text-slate-900 dark:text-white font-medium"
+                >Web Dev Prompt Engineer</span
+              >
+              dan Staff Administrasi berpengalaman lebih dari 5 tahun dalam
+              pelayanan, pengelolaan data, dan arsip di instansi kesehatan,saat
+              ini menempuh studi S1 Sistem Informasi di Universitas Pamulang
+              Kampus Serang. Memiliki kemampuan membangun aplikasi web
+              full-stack (PHP, MySQL, JavaScript, HTML/CSS) menggunakan
+              pendekatan AI-Assisted Development (Vibe Coding), terbukti melalui
+              pengembangan sistem ERP mikro untuk UMKM, platform simulasi
+              kredit, dan aplikasi manajemen tugas.
+            </p>
+            <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
+              Terampil dalam manajemen waktu, Microsoft Office, administrasi
+              operasional, serta memiliki integritas tinggi dan orientasi pada
+              solusi yang berdampak nyata bagi pengguna. Terbuka untuk peluang
+              karier di bidang teknologi, administrasi, maupun pelayanan.
+            </p>
+
+            <div class="mt-8 grid grid-cols-3 gap-4">
+              <div class="stat-card">
+                <span class="stat-num">5+</span>
+                <span class="stat-label"
+                  >Tahun Pengalaman Administrasi & Operasional</span
+                >
+              </div>
+              <div class="stat-card">
+                <span class="stat-num">3+</span>
+                <span class="stat-label"
+                  >Proyek Aplikasi Web Mandiri Terintegrasi</span
+                >
+              </div>
+              <div class="stat-card">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Berorientasi Solusi Dampak Nyata</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section-wrap">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="text-center">
+          <h2 class="section-title mx-auto">Fokus & Keahlian</h2>
+          <div class="section-accent mx-auto"></div>
+          <p class="mt-4 text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+            Metodologi utama: Vibe Coding & Prompt Engineering (AI-Assisted
+            Development).
+          </p>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="skill-card">
+            <div class="skill-icon text-glow-cyan">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3 class="skill-title">Frontend</h3>
+            <p class="skill-desc">
+              HTML5, JavaScript, Tailwind CSS / Bootstrap.
+            </p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon text-glow-purple">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+            </div>
+            <h3 class="skill-title">Backend & Data</h3>
+            <p class="skill-desc">PHP Native, MySQL.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon text-glow-cyan">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 2l1.9 5.8L20 9.5l-5 3.6 1.8 6-4.8-3.6-4.8 3.6 1.8-6-5-3.6 6.1-1.7z"
+                />
+              </svg>
+            </div>
+            <h3 class="skill-title">Vibe Coding</h3>
+            <p class="skill-desc">
+              Prompt Engineering & AI-Assisted Development.
+            </p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon text-glow-purple">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" />
+              </svg>
+            </div>
+            <h3 class="skill-title">Operasional & Data</h3>
+            <p class="skill-desc">
+              Microsoft Office, pengelolaan data & arsip administrasi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section-wrap">
+      <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16">
+        <div>
+          <h2 class="section-title">Pengalaman & Kontribusi</h2>
+          <div class="section-accent"></div>
+        </div>
+
+        <div class="mt-12 relative pl-8 sm:pl-10">
+          <div class="timeline-line"></div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-year">2024 — Sekarang</span>
+            <h3 class="timeline-role">S1 Sistem Informasi</h3>
+            <p class="timeline-org">Universitas Pamulang, Kampus Serang</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-year">Feb 2020 — Nov 2025</span>
+            <h3 class="timeline-role">Staff Administrasi</h3>
+            <p class="timeline-org">Klinik Fatia Medika</p>
+            <ul class="timeline-list">
+              <li>
+                Pengelolaan data dan arsip operasional pasien secara harian.
+              </li>
+              <li>Koordinasi alur administrasi lintas unit layanan klinik.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-year">Jan 2019 — Des 2020</span>
+            <h3 class="timeline-role">Operator Produksi</h3>
+            <p class="timeline-org">PT. Sejin Guitar Indonesia</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-year">2015 — 2018</span>
+            <h3 class="timeline-role">Teknik Komputer dan Jaringan</h3>
+            <p class="timeline-org">SMK PGRI Rangkasbitung</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section-wrap">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="text-center">
+          <h2 class="section-title mx-auto">Proyek Terpilih</h2>
+          <div class="section-accent mx-auto"></div>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <article class="project-card" data-project="gadget-kredit">
+            <div class="project-thumb">
+              <img
+                src="assets/img/kredit-store.jpg"
+                alt="Tampilan katalog Gadget Kredit Aman"
+              />
+            </div>
+            <div class="p-6">
+              <span class="project-tag">FULL-STACK FINTECH SIMULATION</span>
+              <h3 class="project-title">Gadget Kredit Aman</h3>
+              <p class="project-desc">
+                Katalog produk gawai responsif dengan kalkulator cicilan
+                otomatis dan panel admin lengkap.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="tech-pill">Vibe Coding</span>
+                <span class="tech-pill">Admin Panel</span>
+                <span class="tech-pill">Simulasi Cicilan</span>
+              </div>
+              <button class="btn-detail mt-5" data-open-modal="gadget-kredit">
+                Lihat Detail
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" data-project="rpa-zma">
+            <div class="project-thumb">
+              <img
+                src="assets/img/rpazma-dashboard.jpg"
+                alt="Tampilan dashboard RPA Zalu Mitra Ayam"
+              />
+            </div>
+            <div class="p-6">
+              <span class="project-tag">ERP MIKRO ADMIN DASHBOARD</span>
+              <h3 class="project-title">RPA Zalu Mitra Ayam</h3>
+              <p class="project-desc">
+                Pusat kendali operasional logistik UMKM dengan pelacakan susut
+                bobot dan laporan keuangan otomatis.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="tech-pill">Dashboard</span>
+                <span class="tech-pill">Loss Tracking</span>
+                <span class="tech-pill">Export PDF</span>
+              </div>
+              <button class="btn-detail mt-5" data-open-modal="rpa-zma">
+                Lihat Detail
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" data-project="taskku">
+            <div class="project-thumb">
+              <img
+                src="assets/img/taskku-dashboard.jpg"
+                alt="Tampilan dashboard aplikasi TaskKu"
+              />
+            </div>
+            <div class="p-6">
+              <span class="project-tag">PRODUCTIVITY TOOLS</span>
+              <h3 class="project-title">TaskKu</h3>
+              <p class="project-desc">
+                Aplikasi web manajemen tugas mobile-responsive dengan
+                autentikasi privat dan indikator prioritas.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="tech-pill">Auth</span>
+                <span class="tech-pill">CRUD</span>
+                <span class="tech-pill">Mobile-Responsive</span>
+              </div>
+              <button class="btn-detail mt-5" data-open-modal="taskku">
+                Lihat Detail
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section-wrap pb-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+        <div>
+          <h2 class="section-title">Hubungi Saya</h2>
+          <div class="section-accent"></div>
+        </div>
+
+        <div class="mt-12 grid lg:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-md">
+              Terbuka untuk kolaborasi proyek maupun diskusi seputar
+              pengembangan web. Hubungi saya melalui salah satu kanal di bawah.
+            </p>
+
+            <a
+              href="https://maps.google.com/?q=Rangkasbitung,Lebak,Banten"
+              target="_blank"
+              rel="noopener"
+              class="contact-card"
+            >
+              <span class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <span>
+                <span class="contact-label">Lokasi</span>
+                <span class="contact-value">Rangkasbitung, Lebak, Banten</span>
+              </span>
+            </a>
+
+            <a href="mailto:muhamaddedeatang@gmail.com" class="contact-card">
+              <span class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M22 6l-10 7L2 6" />
+                </svg>
+              </span>
+              <span>
+                <span class="contact-label">Email</span>
+                <span class="contact-value">muhamaddedeatang@gmail.com</span>
+              </span>
+            </a>
+
+            <a
+              href="https://wa.me/6285814888597"
+              target="_blank"
+              rel="noopener"
+              class="contact-card"
+            >
+              <span class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                  />
+                </svg>
+              </span>
+              <span>
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-value">+62 858-1488-8597</span>
+              </span>
+            </a>
+          </div>
+
+          <form id="contact-form" class="glass-card p-6 sm:p-8 space-y-4">
+            <div>
+              <label class="form-label" for="name">Nama Lengkap</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="John Doe"
+                required
+                class="form-input"
+              />
+            </div>
+            <div>
+              <label class="form-label" for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="john@example.com"
+                required
+                class="form-input"
+              />
+            </div>
+            <div>
+              <label class="form-label" for="message">Pesan</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Ceritakan tentang proyek Anda..."
+                required
+                class="form-input resize-none"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full justify-center">
+              Kirim Pesan
+            </button>
+            <p
+              id="form-note"
+              class="text-xs text-slate-500 dark:text-slate-500 hidden"
+            ></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="text-center text-xs text-slate-400 dark:text-slate-600 pb-10 px-6"
+    >
+      © <span id="year"></span> Muhamad Dede Atang. Dibangun dengan HTML,
+      Tailwind CSS & Vibe Coding.
+    </footer>
+
+    <!-- ============ PROJECT MODALS ============ -->
+    <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+
+    <!-- Modal: Gadget Kredit Aman -->
+    <div id="modal-gadget-kredit" class="project-modal hidden">
+      <div class="modal-inner">
+        <button class="modal-close" data-close-modal aria-label="Tutup">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+          <span>Kembali ke Projects</span>
+        </button>
+
+        <span class="project-tag">FULL-STACK FINTECH SIMULATION</span>
+        <h3 class="modal-title gradient-text">Gadget Kredit Aman</h3>
+        <p class="modal-sub">
+          Simulasi platform kredit gawai — mulai dari katalog produk hingga
+          panel kendali admin.
+        </p>
+
+        <div class="modal-gallery modal-gallery-1">
+          <img
+            src="assets/img/kredit-store.jpg"
+            alt="Katalog produk Gadget Kredit Aman"
+          />
+        </div>
+        <div class="modal-gallery modal-gallery-1">
+          <img
+            src="assets/img/kredit-admin.jpg"
+            alt="Dashboard admin Gadget Kredit Aman"
+          />
+        </div>
+
+        <div class="modal-block">
+          <h4>Deskripsi Singkat</h4>
+          <p>
+            Gadget Kredit Aman adalah sebuah platform berbasis web yang
+            dirancang untuk mempermudah proses simulasi, pemilihan, dan
+            pengelolaan pengajuan kredit gadget secara digital dan transparan.
+            Aplikasi ini memiliki arsitektur dua sisi, yaitu antarmuka
+            interaktif bagi Pelanggan untuk memilih produk dan mensimulasikan
+            cicilan, serta panel Admin Dashboard yang komprehensif bagi
+            pengelola untuk memantau data transaksi secara real- time.
+          </p>
+          <p class="mt-2">
+            Aplikasi ini dikembangkan menggunakan paradigma modern Vibe Coding
+            (pengembangan perangkat lunak dengan bantuan AI secara intensif),
+            yang mengutamakan kecepatan iterasi, efisiensi penulisan kode
+            tingkat tinggi, serta pemenuhan logika bisnis secara presisi.
+          </p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Fitur Utama Aplikasi</h4>
+          <h5>Sisi Pelanggan (Storefront / Katalog & Simulasi):</h5>
+          <ul>
+            <li>
+              Responsive Product Catalog: Antarmuka katalog gawai yang bersih
+              dan modern. Dilengkapi dengan kartu produk (merek, spesifikasi
+              RAM/Penyimpanan, varian warna, dan harga).
+            </li>
+            <li>
+              Advanced Filtering & Sorting: Fitur dropdown untuk menyaring
+              produk berdasarkan merek (seperti Vivo, Realme, Infinix) dan
+              mengurutkan berdasarkan item terbaru.
+            </li>
+            <li>
+              Instant Credit Calculator: Kalkulator simulasi yang otomatis
+              menghitung estimasi angsuran per bulan secara transparan
+              berdasarkan tenor yang dipilih (3 Bulan, 6 Bulan, hingga 12
+              Bulan).
+            </li>
+          </ul>
+          <h5>Sisi Administrator (Admin Dashboard / Management Panel):</h5>
+          <ul>
+            <li>
+              Executive Metrics Cards: Panel ringkasan statistik utama di bagian
+              atas untuk melacak metrik vital secara langsung: Total Produk
+              Aktif, Pesanan Tertunda (Pending), Transaksi Berjalan (Aktif),
+              serta Total Pendapatan Terakumulasi.
+            </li>
+            <li>
+              Real-time Order Monitoring: Tabel manajemen data yang
+              memperlihatkan daftar pemesan aktif, jenis produk yang diambil,
+              skema tenor, hingga status persetujuan kontrak.
+            </li>
+            <li>
+              Installment Progress Tracker: Indikator visual berbasis progress
+              bar yang melacak sejauh mana cicilan pelanggan berjalan (misalnya:
+              1/6 bulan hingga lunas) guna mempermudah manajemen risiko
+              keuangan.
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <h4>Sorotan Teknologi & Metode</h4>
+          <ul>
+            <li>
+              Methodology: Vibe Coding — Memanfaatkan AI sebagai asisten
+              pemrograman untuk merancang struktur kode, mempercepat penyusunan
+              tata letak UI/UX dengan Bootstrap/Tailwind CSS, dan merancang alur
+              logika logika bisnis data secara adaptif.
+            </li>
+            <li>
+              Frontend: HTML5, CSS3, JavaScript (ES6+), Modern UI Component
+              frameworks.
+            </li>
+            <li>
+              Backend & Data: PHP / Node.js Core, Database Relasional
+              (MySQL/SQLite) untuk sinkronisasi data pelanggan dan dashboard
+              admin.
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-info-grid">
+          <div>
+            <span>Kategori</span>
+            <p>Full-Stack Web Development / Fintech Simulation Web App</p>
+          </div>
+          <div>
+            <span>Metode</span>
+            <p>Vibe Coding (AI-Assisted Development)</p>
+          </div>
+          <div>
+            <span>Peran</span>
+            <p>Full-Stack Developer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: RPA Zalu Mitra Ayam -->
+    <div id="modal-rpa-zma" class="project-modal hidden">
+      <div class="modal-inner">
+        <button class="modal-close" data-close-modal aria-label="Tutup">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+          <span>Kembali ke Projects</span>
+        </button>
+
+        <span class="project-tag">ERP MIKRO ADMIN DASHBOARD</span>
+        <h3 class="modal-title gradient-text">RPA Zalu Mitra Ayam</h3>
+        <p class="modal-sub">
+          Pusat kendali operasional logistik back-office untuk UMKM distribusi
+          ayam.
+        </p>
+
+        <div class="modal-gallery modal-gallery-1">
+          <img
+            src="assets/img/rpazma-dashboard.jpg"
+            alt="Dashboard RPA Zalu Mitra Ayam"
+          />
+        </div>
+        <div class="modal-gallery modal-gallery-1">
+          <img
+            src="assets/img/rpazma-laporan.jpg"
+            alt="Halaman laporan RPA Zalu Mitra Ayam"
+          />
+        </div>
+
+        <div class="modal-block">
+          <h4>Deskripsi Singkat</h4>
+          <p>
+            "RPA Zalu Mitra Ayam adalah aplikasi berbasis web yang dirancang
+            khusus sebagai pusat kendali operasional (Admin Panel) bagi bisnis
+            rumah potong ayam berskala UMKM. Proyek ini saya bangun secara
+            mandiri untuk membantu digitalisasi bisnis rekan saya yang
+            sebelumnya masih menggunakan pencatatan manual. Fokus utama aplikasi
+            ini adalah mengintegrasikan manajemen stok komoditas hidup/potong
+            dengan pencatatan keuangan akuntansi logistik secara real-time."
+          </p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Latar Belakang & Masalah Yang Diselesaikan</h4>
+          <p>
+            Bisnis komoditas basah seperti daging ayam memiliki tantangan unik
+            yang jarang ditemukan di retail biasa:
+          </p>
+          <ol class="list-decimal list-inside">
+            <li>
+              Metrik Ganda: Transaksi harus mencatat jumlah Ekor (kuantitas)
+              sekaligus berat dalam Kilogram secara bersamaan.
+            </li>
+            <li>
+              Faktor Penyusutan (Susut Bobot): Ayam hidup yang ditampung atau
+              diproses mengalami penyusutan berat seiring waktu, yang jika tidak
+              dilacak akan merusak perhitungan margin keuntungan.
+            </li>
+            <li>
+              Tunggakan Piutang: Pola pembayaran pelanggan yang sering kali
+              bersifat tenggat waktu/bon membuat pencatatan utang-piutang manual
+              rentan selisih.
+            </li>
+          </ol>
+          <p class="mt-2">
+            Aplikasi ini hadir untuk menyelesaikan masalah di atas dengan
+            mengotomatisasi konversi data, menghitung susut komoditas secara
+            matematis, serta melacak arus kas masuk dan keluar secara instan.
+          </p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Fitur-Fitur Utama</h4>
+          <ul>
+            <li>
+              Executive Dashboard Analytics: Menyajikan ringkasan visual Key
+              Performance Indicator (KPI) operasional bisnis, seperti jumlah
+              pelanggan aktif, total pendapatan, piutang macet yang belum lunas,
+              grafik tren penjualan harian, serta statistik preferensi
+              pembayaran (Cash vs Transfer).
+            </li>
+            <li>
+              Dual-Metric Stock Management: Sistem inventaris pintar yang
+              melacak alur masuk dan keluar barang berdasarkan berat (Kg) dan
+              jumlah (Ekor) mulai dari pasokan awal (Belanja Ayam), pembelian
+              pelanggan, hingga sisa stok gudang.
+            </li>
+            <li>
+              Modul Keuangan & Neraca Rugi-Laba Otomatis: Menghitung total
+              transaksi, akumulasi bon/utang pelanggan secara otomatis,
+              pencatatan biaya operasional harian, serta kalkulasi profit bersih
+              secara langsung tanpa perlu rekap manual bulanan.
+            </li>
+            <li>
+              Pencatatan Faktor Susut (Loss Tracking): Fitur khusus untuk
+              menginput dan memantau persentase penyusutan bobot ayam untuk
+              mengevaluasi efisiensi operasional dan kualitas pasokan vendor.
+            </li>
+            <li>
+              Pelaporan Dinamis & Cetak Dokumen: Filter riwayat transaksi
+              berdasarkan rentang tanggal, nama pelanggan, atau status
+              pembayaran dengan opsi ekspor PDF/Cetak laporan langsung untuk
+              kebutuhan arsip fisik.
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <h4>Catatan Teknologi & Metodologi Pengembangan</h4>
+          <ul>
+            <li>
+              AI-Driven Development (Vibe Coding): Proyek ini merupakan bukti
+              nyata dari implementasi tren pengembangan perangkat lunak modern.
+              Memanfaatkan metodologi Vibe Coding (berkolaborasi intensif dengan
+              Kecerdasan Buatan), saya bertindak sebagai arsitek sistem dan
+              pengarah logika bisnis. Melalui prompt engineering yang iteratif,
+              logika bisnis yang rumit seperti perhitungan konversi stok ganda
+              dan pelacakan fluktuasi harga berhasil diselesaikan secara efisien
+              dengan arsitektur kode yang bersih dan minim bug.
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <h4>Dampak Proyek</h4>
+          <p>
+            Aplikasi ini berhasil mentransformasi operasional RPA Zalu Mitra
+            Ayam dari manajemen berbasis asumsi menjadi manajemen berbasis data
+            (Data-Driven). Admin kini dapat memotong waktu rekap bulanan secara
+            instan, menekan kerugian akibat selisih stok hingga 0%, serta
+            memiliki transparansi penuh terhadap kesehatan arus kas bisnis
+            harian.
+          </p>
+        </div>
+
+        <div class="modal-info-grid">
+          <div>
+            <span>Kategori</span>
+            <p>
+              Web Application / Admin Dashboard / Enterprise Resource Planning
+              (ERP) Mikro
+            </p>
+          </div>
+          <div>
+            <span>Metode</span>
+            <p>AI-Assisted / Vibe Coding</p>
+          </div>
+          <div>
+            <span>Peran</span>
+            <p>Full-Stack Developer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: TaskKu -->
+    <div id="modal-taskku" class="project-modal hidden">
+      <div class="modal-inner">
+        <button class="modal-close" data-close-modal aria-label="Tutup">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+          <span>Kembali ke Projects</span>
+        </button>
+
+        <span class="project-tag">PRODUCTIVITY TOOLS</span>
+        <h3 class="modal-title gradient-text">TaskKu</h3>
+        <p class="modal-sub">
+          Aplikasi manajemen tugas mobile-responsive dengan sistem autentikasi
+          privat.
+        </p>
+
+        <div class="modal-gallery modal-gallery-2">
+          <img src="assets/img/taskku-login.jpg" alt="Halaman login TaskKu" />
+          <img
+            src="assets/img/taskku-register.jpg"
+            alt="Halaman registrasi TaskKu"
+          />
+          <img src="assets/img/taskku-dashboard.jpg" alt="Dashboard TaskKu" />
+          <img
+            src="assets/img/taskku-addtask.jpg"
+            alt="Halaman tambah tugas TaskKu"
+          />
+        </div>
+
+        <div class="modal-block">
+          <h4>Ringkasan Proyek</h4>
+          <p>
+            TaskKu adalah aplikasi manajemen tugas (task management) berbasis
+            web yang dirancang secara minimalis dan intuitif untuk kebutuhan
+            personal. Proyek ini dibangun secara mandiri sebagai alat bantu
+            produktivitas sehari-hari untuk mengorganisasi tugas kuliah,
+            mencatat agenda penting, serta menetapkan skala prioritas agar
+            aktivitas harian dapat terdokumentasi dengan baik tanpa ada yang
+            terlewat.
+          </p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Masalah yang Diselesaikan</h4>
+          <p>
+            Banyaknya aktivitas akademis dan personal sering kali memicu
+            fenomena cognitive overload, di mana tugas-tugas penting terlewat
+            akibat tidak adanya sistem pencatatan yang terpusat. Mengandalkan
+            ingatan saja tidak cukup. Oleh karena itu, TaskKu dikembangkan untuk
+            memberikan solusi berupa ruang kerja digital yang bersih guna
+            menyortir tugas berdasarkan tenggat waktu (deadline) dan tingkat
+            urgensinya secara instan.
+          </p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Fitur-Fitur Utama</h4>
+          <ul>
+            <li>
+              Sistem Autentikasi Pengguna Aman (Authentication System):
+              Dilengkapi dengan halaman Login dan Register (Buat Akun Baru)
+              untuk memastikan data tugas dan catatan setiap pengguna tersimpan
+              secara privat dan aman.
+            </li>
+            <li>
+              Dashboard Statistik Ringkas: Menyajikan ringkasan metrik status
+              tugas secara visual di bagian atas layar, yang membagi tugas
+              menjadi tiga indikator: Total Tugas, Tugas Selesai, dan Tugas
+              Pending.
+            </li>
+            <li>
+              Manajemen Tugas Dinamis (CRUD): Memungkinkan pengguna menambah
+              tugas baru dengan atribut lengkap seperti Judul Tugas, Deskripsi
+              Detail (Opsional), Tanggal Tenggat Waktu (Due Date), serta Tingkat
+              Prioritas.
+            </li>
+            <li>
+              Manajemen Prioritas Berbasis Warna: Fitur penandaan prioritas
+              (seperti label "Tinggi") untuk membantu mata pengguna langsung
+              fokus pada tugas yang paling krusial.
+            </li>
+            <li>
+              Sistem Filter Status Tugas: Navigasi cepat berupa tab kategori
+              (Semua, Belum Selesai, Selesai) untuk menyaring daftar tugas
+              secara instan guna memantau perkembangan produktivitas.
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <h4>Metode Pengembangan</h4>
+          <p>
+            Proyek ini sepenuhnya dikembangkan menggunakan pendekatan modern
+            Vibe Coding (AI-Assisted Development). Melalui rekayasa perintah
+            (prompt engineering) yang iteratif dan terstruktur, saya bertindak
+            sebagai pengarah logika bisnis dan arsitek antarmuka (UI/UX
+            Designer). Kolaborasi intensif dengan kecerdasan buatan ini
+            memungkinkan proses rapid prototyping, sehingga transisi dari
+            perancangan basis data pengguna hingga implementasi antarmuka yang
+            responsif dapat diselesaikan dengan kecepatan tinggi dan akurasi
+            kode yang optimal.
+          </p>
+        </div>
+
+        <div class="modal-block">
+          <h4>Dampak & Nilai Personal</h4>
+          <p>
+            TaskKu berhasil menjadi sistem pendukung keputusan (support system)
+            harian yang efektif bagi saya. Dampak langsung yang dirasakan adalah
+            meningkatnya efisiensi manajemen waktu kuliah, hilangnya risiko
+            tugas yang terlewat, serta memberikan pengalaman langsung dalam
+            mengeksplorasi potensi penuh dari AI-Driven Development dalam siklus
+            pembuatan produk digital.
+          </p>
+        </div>
+
+        <div class="modal-info-grid">
+          <div>
+            <span>Kategori</span>
+            <p>Productivity Tools / Task Management Web Application</p>
+          </div>
+          <div>
+            <span>Metode</span>
+            <p>AI-Assisted / Vibe Coding</p>
+          </div>
+          <div>
+            <span>Peran</span>
+            <p>Full-Stack Developer / Product Owner</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
